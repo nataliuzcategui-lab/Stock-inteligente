@@ -29,6 +29,13 @@
 .version-badge{display:inline-block;background:#ffffff22;border:1px solid #ffffff44;border-radius:20px;padding:4px 10px;font-size:11px;margin-left:8px}
 .err-cell{color:#c44545;font-weight:650}
 .topright .role-chip span{display:inline!important}
+.alert.blue{background:#edf3ff}.lvl{display:inline-block;font-size:9px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;margin-right:6px;padding:2px 6px;border-radius:10px}.lvl.u{background:#c44545;color:#fff}.lvl.a{background:#d99020;color:#fff}.lvl.v{background:#2563eb;color:#fff}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.seg button{border:1.5px solid var(--line);background:#fff;border-radius:9px;padding:11px 4px;font-size:12px;font-weight:700;cursor:pointer;color:var(--ink)}.seg button.on{border-color:#2563eb;background:#edf3ff;color:#2563eb}
+.qty{display:flex;gap:6px;align-items:center}.qty button{width:42px;height:40px;border:1px solid var(--line);border-radius:8px;background:#f8fafc;font-size:18px;cursor:pointer}.qty input{text-align:center}
+.btn-mini{border:0;border-radius:7px;padding:6px 10px;font-size:11px;font-weight:700;cursor:pointer;background:#edf3ff;color:#2563eb}
+.alert-cards{grid-template-columns:repeat(3,1fr)!important}
+@media(max-width:600px){.table-wrap table,.table-wrap tbody,.table-wrap tr,.table-wrap td{display:block}.table-wrap thead{display:none}.table-wrap table{white-space:normal}.table-wrap tr{border:1px solid var(--line);border-radius:11px;margin:10px;background:#fff;padding:4px 0;box-shadow:0 1px 4px #1c355510}.table-wrap td{display:flex;justify-content:space-between;align-items:center;gap:12px;border:0!important;padding:6px 12px;text-align:right;font-size:12px}.table-wrap td::before{content:attr(data-label);color:var(--muted);font-weight:650;font-size:10px;text-align:left;flex-shrink:0}.table-wrap td[data-label=""]::before,.table-wrap td.product::before{content:none}.table-wrap td.product{font-size:14px;justify-content:flex-start;text-align:left}.table-wrap td[colspan]{display:block;text-align:center}.table-wrap td[colspan]::before{content:none}.alert-cards{grid-template-columns:1fr!important}.alert-cards .metric{display:flex;align-items:center;gap:12px}.alert-cards .metric strong{margin:0;font-size:24px}}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.sidebar,.main{min-width:0}}
 @media(max-width:560px){.role-grid{grid-template-columns:1fr}}
 @media print{.sidebar,.topbar,.heading .btn,.notice{display:none}.app{display:block}}
 
@@ -110,9 +117,9 @@
 
 <section class="page" id="alerts">
   <div class="heading"><div><h1>Centro de alertas</h1><p>Identifica a tiempo los productos que necesitan reposición o revisión.</p></div></div>
-  <div class="cards" style="grid-template-columns:repeat(5,1fr)"><div class="card metric"><div class="metric-top">Stock bajo</div><strong class="warning" id="lowAlertCount">—</strong><small>Stock ≤ mínimo</small></div><div class="card metric"><div class="metric-top">Vencidos</div><strong class="danger" id="expiredCount">—</strong><small>Retirar de la venta</small></div><div class="card metric"><div class="metric-top">Crítico</div><strong class="danger" id="criticalCount">—</strong><small>3 días o menos</small></div><div class="card metric"><div class="metric-top">Preventivo</div><strong class="warning" id="preventiveCount">—</strong><small>Entre 4 y 7 días</small></div><div class="card metric"><div class="metric-top">Próximo</div><strong id="upcomingCount">—</strong><small>Entre 8 y 15 días</small></div></div>
+  <div class="cards alert-cards"><div class="card metric"><div class="metric-top"><span class="lvl u">Urgente</span></div><strong class="danger" id="urgentCount">—</strong><small>Vencidos o vencen en 3 días o menos: retirar o liquidar</small></div><div class="card metric"><div class="metric-top"><span class="lvl a">Atención</span></div><strong class="warning" id="attnCount">—</strong><small>Stock bajo o vencen en 4 a 7 días: reponer o promocionar</small></div><div class="card metric"><div class="metric-top"><span class="lvl v">Vigilar</span></div><strong style="color:#2563eb" id="watchCount">—</strong><small>Vencen en 8 a 15 días</small></div></div>
   <div class="panel"><div class="panel-head"><h3>Detalle de alertas</h3><span class="sub">Ordenadas por urgencia · con ubicación del producto</span></div><div class="alert-list" id="allAlerts"></div></div>
-  <p class="notice">Reglas: stock bajo cuando stock actual ≤ stock mínimo. Vencido: fecha anterior a hoy. Crítico: 0 a 3 días; preventivo: 4 a 7 días; próximo: 8 a 15 días. Las fechas se calculan respecto del día de hoy.</p>
+  <p class="notice">Tres niveles: <b>Urgente</b> (rojo) = vencido o vence en 0 a 3 días · <b>Atención</b> (amarillo) = stock igual o bajo el mínimo, o vence en 4 a 7 días · <b>Vigilar</b> (azul) = vence en 8 a 15 días. Las fechas se calculan respecto del día de hoy.</p>
 </section>
 
 <section class="page" id="reports">
@@ -159,8 +166,8 @@
 <div class="modal-bg" id="movementModal"><div class="modal"><h3>Registrar movimiento</h3><div class="formgrid">
 <div class="field" style="grid-column:1/-1"><label>Buscar producto</label><input id="mSearch" placeholder="Escribe para filtrar…" oninput="fillMovementProducts()"></div>
 <div class="field" style="grid-column:1/-1"><label>Producto</label><select id="mProduct" onchange="movementHint()"></select><small class="sub" id="mHint"></small></div>
-<div class="field"><label>Tipo de movimiento</label><select id="mType"><option value="venta">Venta</option><option value="entrada">Entrada</option><option value="merma">Merma</option></select></div>
-<div class="field"><label>Cantidad</label><input id="mQty" type="number" min="1" value="1"></div>
+<div class="field" style="grid-column:1/-1"><label>¿Qué pasó?</label><div class="seg" id="mSeg"><button type="button" data-t="venta" class="on" onclick="setType('venta')">🛒 Venta</button><button type="button" data-t="entrada" onclick="setType('entrada')">📦 Entrada</button><button type="button" data-t="merma" onclick="setType('merma')">🗑️ Merma</button></div><select id="mType" hidden><option value="venta">Venta</option><option value="entrada">Entrada</option><option value="merma">Merma</option></select></div>
+<div class="field" style="grid-column:1/-1"><label>Cantidad</label><div class="qty"><button type="button" onclick="bump(-1)">−</button><input id="mQty" type="number" min="1" value="1"><button type="button" onclick="bump(1)">+</button></div></div>
 </div><p id="mError" class="err-cell" style="font-size:11px;margin:10px 0 0"></p><div class="modal-actions"><button class="btn btn-light" onclick="closeMovement()">Cancelar</button><button class="btn btn-primary" onclick="saveMovement()">Registrar</button></div></div></div>
 <div class="toast" id="toast"></div>
 <script>
@@ -218,24 +225,26 @@ document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",(
 /* ---------- render ---------- */
 function renderInventory(){
  const owner=role==="owner";
- $("invHead").innerHTML=`<tr><th>CÓDIGO</th><th>PRODUCTO</th><th>CATEGORÍA</th><th>UBICACIÓN</th><th>STOCK</th><th>MÍNIMO</th>${owner?"<th>COSTO</th><th>PRECIO VENTA</th>":""}<th>VENCIMIENTO</th><th>ESTADO</th></tr>`;
+ $("invHead").innerHTML=`<tr><th>CÓDIGO</th><th>PRODUCTO</th><th>CATEGORÍA</th><th>UBICACIÓN</th><th>STOCK</th><th>MÍNIMO</th>${owner?"<th>COSTO</th><th>PRECIO VENTA</th>":""}<th>VENCIMIENTO</th><th>ESTADO</th><th></th></tr>`;
  const cats=[...new Set(db.products.map(p=>p.cat))].sort();const cs=$("filterCategory"),cur=cs.value||"all";
  cs.innerHTML=`<option value="all">Todas las categorías</option>`+cats.map(c=>`<option ${c===cur?"selected":""}>${esc(c)}</option>`).join("");
  const q=$("searchInventory").value.toLowerCase(),f=$("filterInventory").value,c=cs.value;
  const rows=db.products.filter(p=>(p.code+" "+p.name+" "+p.cat+" "+(p.loc||"")).toLowerCase().includes(q)).filter(p=>c==="all"||p.cat===c).filter(p=>f==="all"||statuses(p).some(s=>s[1]===f)).sort((a,b)=>urgency(a)-urgency(b)||a.name.localeCompare(b.name));
- $("inventoryRows").innerHTML=rows.map(p=>`<tr><td>${esc(p.code)}</td><td class="product">${esc(p.name)}</td><td>${esc(p.cat)}</td><td>📍 ${esc(p.loc||"—")}</td><td>${p.stock}</td><td>${p.min}</td>${owner?`<td>${money(p.cost)}</td><td>${money(p.price)}</td>`:""}<td>${expText(p)}</td><td>${tags(p)}</td></tr>`).join("")||`<tr><td colspan="10" class="empty">No se encontraron productos.</td></tr>`;
- $("inventoryCount").textContent=rows.length+" de "+db.products.length+" productos"}
+ $("inventoryRows").innerHTML=rows.map(p=>`<tr><td>${esc(p.code)}</td><td class="product">${esc(p.name)}</td><td>${esc(p.cat)}</td><td>📍 ${esc(p.loc||"—")}</td><td>${p.stock}</td><td>${p.min}</td>${owner?`<td>${money(p.cost)}</td><td>${money(p.price)}</td>`:""}<td>${expText(p)}</td><td>${tags(p)}</td><td><button class="btn-mini" onclick="openMovement(${db.products.indexOf(p)})">⇄ Registrar</button></td></tr>`).join("")||`<tr><td colspan="11" class="empty">No se encontraron productos.</td></tr>`;
+ $("inventoryCount").textContent=rows.length+" de "+db.products.length+" productos";labelTables()}
+const LV={expired:"u",critical:"u",low:"a",preventive:"a",upcoming:"v"},LVN={u:"Urgente",a:"Atención",v:"Vigilar"},LVC={u:"red",a:"",v:"blue"};
 function alertItems(){
- const items=[];db.products.forEach(p=>{const e=expiryStatus(p);if(e&&p.stock>0){const d=daysTo(p.expiry);items.push({u:urg[e[1]],red:e[1]==="expired"||e[1]==="critical",html:`<span class="alert-symbol">${e[1]==="expired"?"⛔":"⏰"}</span><div><b>${esc(p.name)}</b><small>${e[0]} · ${d<0?"venció hace "+(-d)+" día(s): retirar de la venta":d===0?"vence hoy":"vence en "+d+" día(s)"} · ${p.stock} u. · 📍 ${esc(p.loc||"sin ubicación")}${role==="owner"?" · "+money(p.stock*p.cost)+" en riesgo":""}</small></div>`})}
- if(p.stock<=p.min)items.push({u:2,red:false,html:`<span class="alert-symbol">📦</span><div><b>${esc(p.name)}</b><small>Stock bajo · quedan ${p.stock} u. (mínimo ${p.min}) · 📍 ${esc(p.loc||"sin ubicación")}</small></div>`})});
+ const items=[];db.products.forEach(p=>{const e=expiryStatus(p),loc=" · 📍 "+esc(p.loc||"sin ubicación");if(e&&p.stock>0){const d=daysTo(p.expiry),l=LV[e[1]];items.push({u:urg[e[1]],l,html:`<span class="alert-symbol">${e[1]==="expired"?"⛔":"⏰"}</span><div><b><span class="lvl ${l}">${LVN[l]}</span>${esc(p.name)}</b><small>${d<0?"Venció hace "+(-d)+" día(s): retirar de la venta":d===0?"Vence hoy":"Vence en "+d+" día(s)"} · ${p.stock} u.${loc}${role==="owner"?" · "+money(p.stock*p.cost)+" en riesgo":""}</small></div>`})}
+ if(p.stock<=p.min)items.push({u:2,l:"a",html:`<span class="alert-symbol">📦</span><div><b><span class="lvl a">Atención</span>${esc(p.name)}</b><small>Stock bajo: quedan ${p.stock} u. (mínimo ${p.min}) · reponer${loc}</small></div>`})});
  return items.sort((a,b)=>a.u-b.u)}
 function renderAlerts(){
- const by=k=>db.products.filter(p=>expiryStatus(p)?.[1]===k&&p.stock>0).length;const low=db.products.filter(p=>p.stock<=p.min).length;
- $("lowMetric").textContent=low;$("lowAlertCount").textContent=low;$("expiredCount").textContent=by("expired");$("criticalCount").textContent=by("critical");$("preventiveCount").textContent=by("preventive");$("upcomingCount").textContent=by("upcoming");
- $("expMetric").textContent=db.products.filter(atRisk).length;$("expMetricSub").textContent=by("expired")?`${by("expired")} vencido(s) · resto en ≤15 días`:"En los próximos 15 días";
- const it=alertItems().map(a=>`<div class="alert ${a.red?"red":""}">${a.html}</div>`);
- $("allAlerts").innerHTML=it.join("")||'<div class="empty">No hay alertas pendientes.</div>';
- $("dashboardAlerts").innerHTML=it.slice(0,5).join("")||'<div class="alert green"><span class="alert-symbol">✓</span><div><b>Todo en orden</b><small>No hay productos que requieran atención.</small></div></div>'}
+ const it=alertItems();const c=l=>it.filter(x=>x.l===l).length;const low=db.products.filter(p=>p.stock<=p.min).length;
+ $("lowMetric").textContent=low;$("urgentCount").textContent=c("u");$("attnCount").textContent=c("a");$("watchCount").textContent=c("v");
+ const exp=db.products.filter(p=>expiryStatus(p)?.[1]==="expired"&&p.stock>0).length;
+ $("expMetric").textContent=db.products.filter(atRisk).length;$("expMetricSub").textContent=exp?`${exp} vencido(s) · resto en ≤15 días`:"En los próximos 15 días";
+ const html=it.map(a=>`<div class="alert ${LVC[a.l]}">${a.html}</div>`);
+ $("allAlerts").innerHTML=html.join("")||'<div class="empty">No hay alertas pendientes.</div>';
+ $("dashboardAlerts").innerHTML=html.slice(0,5).join("")||'<div class="alert green"><span class="alert-symbol">✓</span><div><b>Todo en orden</b><small>No hay productos que requieran atención.</small></div></div>'}
 function renderAttention(){const rows=db.products.filter(p=>urgency(p)<9).sort((a,b)=>urgency(a)-urgency(b)).slice(0,6);
  $("attentionRows").innerHTML=rows.map(p=>`<tr><td class="product">${esc(p.name)}</td><td>${p.stock}</td><td>${p.min}</td><td>📍 ${esc(p.loc||"—")}</td><td>${expText(p)}</td><td>${tags(p)}</td></tr>`).join("")||'<tr><td colspan="6" class="empty">No hay productos que requieran atención.</td></tr>'}
 function renderChart(){const days=[...Array(7)].map((_,i)=>plusDays(i-6));const data=days.map(d=>{const m=db.moves.filter(x=>x.date===d);return {d,inn:m.filter(x=>x.type==="entrada").reduce((a,x)=>a+x.qty,0),out:m.filter(x=>x.type!=="entrada").reduce((a,x)=>a+x.qty,0)}});
@@ -249,7 +258,8 @@ function renderReports(){
  const risk=db.products.filter(atRisk);const rv=risk.reduce((a,p)=>a+p.stock*p.cost,0);$("riskReport").textContent=money(rv);$("riskMetric").textContent=money(rv);
  const ol=orderList();$("orderRows").innerHTML=ol.map(o=>`<tr><td class="product">${esc(o.p.name)}</td><td>${esc(o.p.cat)}</td><td>${o.p.stock}</td><td>${o.p.min}</td><td><b>${o.qty}</b></td><td>${money(o.qty*o.p.cost)}</td></tr>`).join("")+(ol.length?`<tr><td colspan="5"><b>Total estimado del pedido</b></td><td><b>${money(ol.reduce((a,o)=>a+o.qty*o.p.cost,0))}</b></td></tr>`:'<tr><td colspan="6" class="empty">No hay productos bajo el mínimo.</td></tr>');
  $("riskRows").innerHTML=risk.sort((a,b)=>daysTo(a.expiry)-daysTo(b.expiry)).map(p=>{const e=expiryStatus(p);const d=daysTo(p.expiry);const act=d<0?"Retirar y registrar merma":d<=3?"Liquidar o promoción inmediata":d<=7?"Promoción / ubicar al frente":"Vigilar rotación";return `<tr><td class="product">${esc(p.name)}</td><td>${p.stock}</td><td>${expText(p)}</td><td><span class="tag ${e[1]}">${e[0]}</span></td><td>${money(p.stock*p.cost)}</td><td>${act}</td></tr>`}).join("")||'<tr><td colspan="6" class="empty">No hay productos en riesgo.</td></tr>'}
-function refresh(){$("totalMetric").textContent=db.products.length;renderInventory();renderAttention();renderAlerts();renderChart();renderMoves();renderReports();backupInfo();save()}
+function labelTables(){document.querySelectorAll(".table-wrap table").forEach(t=>{const hs=[...t.querySelectorAll("thead th")].map(th=>th.textContent.trim());t.querySelectorAll("tbody tr").forEach(tr=>[...tr.children].forEach((td,i)=>{if(!td.hasAttribute("colspan"))td.dataset.label=hs[i]??""}))})}
+function refresh(){$("totalMetric").textContent=db.products.length;renderInventory();renderAttention();renderAlerts();renderChart();renderMoves();renderReports();backupInfo();labelTables();save()}
 /* ---------- productos y movimientos ---------- */
 function openModal(){$("pError").textContent="";$("productModal").classList.add("show")}function closeModal(){$("productModal").classList.remove("show")}
 function addProduct(){const v=id=>$(id).value.trim();const name=v("pName"),cat=v("pCategory");
@@ -260,7 +270,9 @@ function addProduct(){const v=id=>$(id).value.trim();const name=v("pName"),cat=v
  ["pCode","pName","pCategory","pLoc","pStock","pMin","pCost","pPrice","pExpiry"].forEach(id=>$(id).value="");closeModal();refresh();toast("Producto agregado: "+name)}
 function fillMovementProducts(){const q=$("mSearch").value.toLowerCase();const sel=$("mProduct");sel.innerHTML=db.products.map((p,i)=>({p,i})).filter(o=>(o.p.name+" "+o.p.code).toLowerCase().includes(q)).map(o=>`<option value="${o.i}">${esc(o.p.name)} (${o.p.stock} u.)</option>`).join("");movementHint()}
 function movementHint(){const p=db.products[Number($("mProduct").value)];$("mHint").textContent=p?`Stock actual: ${p.stock} · 📍 ${p.loc||"sin ubicación"}`:"Sin coincidencias"}
-function openMovement(){$("mSearch").value="";$("mQty").value=1;$("mError").textContent="";fillMovementProducts();$("movementModal").classList.add("show")}function closeMovement(){$("movementModal").classList.remove("show")}
+function setType(t){$("mType").value=t;document.querySelectorAll("#mSeg button").forEach(b=>b.classList.toggle("on",b.dataset.t===t))}
+function bump(n){$("mQty").value=Math.max(1,(Number($("mQty").value)||1)+n)}
+function openMovement(idx){$("mSearch").value="";$("mQty").value=1;$("mError").textContent="";setType("venta");fillMovementProducts();if(Number.isInteger(idx)){$("mProduct").value=String(idx);movementHint()}$("movementModal").classList.add("show")}function closeMovement(){$("movementModal").classList.remove("show")}
 function saveMovement(){const i=$("mProduct").value;if(i===""){$("mError").textContent="Selecciona un producto.";return}const p=db.products[Number(i)],type=$("mType").value,qty=Number($("mQty").value);
  if(!Number.isInteger(qty)||qty<1){$("mError").textContent="Ingresa una cantidad entera mayor que cero.";return}
  const delta=type==="entrada"?qty:-qty;if(p.stock+delta<0){$("mError").textContent=`No hay stock suficiente: quedan ${p.stock} unidades.`;return}
