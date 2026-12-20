@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Stock Inteligente | Panel de control</title>
+<title>Stock Inteligente v2 | Panel de control</title>
 <style>
 :root{--navy:#142b4a;--blue:#2563eb;--teal:#0f9f8f;--bg:#f4f7fb;--ink:#1d2939;--muted:#667085;--line:#e6ebf2;--red:#dc5151;--amber:#d99020;--green:#16856f;--white:#fff}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial;color:var(--ink)}
@@ -16,156 +16,299 @@
 .pitch-wrap{max-width:1120px;width:100%;margin:0 auto}.pitch-brand{display:flex;align-items:center;gap:12px;margin-bottom:42px}.pitch-logo{width:48px;height:48px;border-radius:15px;background:#fff;color:#142b4a;display:grid;place-items:center;font-size:26px;font-weight:850}.pitch-brand strong{display:block;font-size:19px}.pitch-brand small{color:#c8d8e8}.pitch-kicker{color:#a8e8df;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:750}.pitch-screen h1{font-size:clamp(38px,6vw,68px);line-height:1.04;letter-spacing:-2px;max-width:850px;margin:15px 0}.pitch-lead{font-size:clamp(16px,2vw,20px);line-height:1.6;color:#d9e6f2;max-width:790px;margin:0 0 30px}.pitch-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:30px 0 32px}.pitch-card{background:#ffffff12;border:1px solid #ffffff30;border-radius:14px;padding:17px 15px;min-height:150px;backdrop-filter:blur(4px)}.pitch-card .num{font-size:11px;color:#a8e8df;font-weight:800;letter-spacing:1px}.pitch-card h3{font-size:15px;margin:12px 0 7px}.pitch-card p{font-size:12px;line-height:1.5;color:#d6e3ee;margin:0}.pitch-bottom{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.pitch-cta{border:0;border-radius:10px;background:#fff;color:#153657;font-weight:800;padding:14px 21px;font-size:14px;cursor:pointer}.pitch-cta:hover{background:#eaf8f5}.pitch-note{font-size:11px;color:#c7d8e8}.app[hidden],.pitch-screen[hidden]{display:none!important}
 @media(max-width:900px){.pitch-grid{grid-template-columns:repeat(2,1fr)}.pitch-card:last-child{grid-column:1/-1}}
 @media(max-width:520px){.pitch-grid{grid-template-columns:1fr}.pitch-card{min-height:0}.pitch-brand{margin-bottom:30px}.pitch-screen{padding-top:28px}}
+.tag.expired{background:#c44545;color:#fff}.tag.role{background:#e6efff;color:#2563eb}
+.role-chip{display:inline-flex;align-items:center;gap:6px;background:#edf3ff;color:#2563eb;border:0;border-radius:20px;padding:6px 11px;font-size:11px;font-weight:700;cursor:pointer}
+.toast{position:fixed;right:18px;bottom:18px;z-index:20;background:#142b4a;color:#fff;padding:12px 16px;border-radius:10px;font-size:12px;box-shadow:0 10px 30px #10233b40;max-width:340px;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none}
+.toast.show{opacity:1;transform:none}.toast.err{background:#b93c3c}
+.login-wrap{min-height:100vh;display:grid;place-items:center;background:var(--bg);padding:20px}.login-wrap[hidden]{display:none!important}
+.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.role-card{border:1.5px solid var(--line);border-radius:12px;padding:16px;cursor:pointer;background:#fff;text-align:left}
+.role-card:hover,.role-card.sel{border-color:#2563eb;background:#f5f9ff}.role-card b{display:block;font-size:13px;margin-bottom:5px}.role-card small{font-size:11px;color:var(--muted);line-height:1.5}
+.only-owner[hidden],.only-worker[hidden]{display:none!important}
+.risk{color:var(--red)!important}.pill-row{display:flex;gap:8px;flex-wrap:wrap}
+.version-badge{display:inline-block;background:#ffffff22;border:1px solid #ffffff44;border-radius:20px;padding:4px 10px;font-size:11px;margin-left:8px}
+.err-cell{color:#c44545;font-weight:650}
+.topright .role-chip span{display:inline!important}
+@media(max-width:560px){.role-grid{grid-template-columns:1fr}}
+@media print{.sidebar,.topbar,.heading .btn,.notice{display:none}.app{display:block}}
+
 </style>
 </head>
 <body>
 <section class="pitch-screen" id="pitchScreen">
  <div class="pitch-wrap">
-  <div class="pitch-brand"><div class="pitch-logo">S</div><div><strong>Stock Inteligente</strong><small>Tu negocio organizado, tus productos bajo control</small></div></div>
+  <div class="pitch-brand"><div class="pitch-logo">S</div><div><strong>Stock Inteligente <span class="version-badge">Versión 2</span></strong><small>Tu inventario bajo control, tu negocio en movimiento</small></div></div>
   <div class="pitch-kicker">Una forma más simple de gestionar tu almacén</div>
   <h1>Que nunca te falte lo que tus clientes buscan.</h1>
-  <p class="pitch-lead">Stock Inteligente es una propuesta de plataforma web adaptable que ayuda a pequeños almacenes y minimarkets a organizar sus existencias, anticipar reposiciones y revisar productos próximos a vencer.</p>
+  <p class="pitch-lead">Stock Inteligente es una plataforma web adaptable que ayuda a pequeños almacenes y minimarkets a saber qué tienen, qué deben reponer y qué está por vencer.</p>
   <div class="pitch-grid">
    <article class="pitch-card"><span class="num">01 · PROBLEMA</span><h3>El inventario a ciegas</h3><p>Los registros manuales y desactualizados dificultan conocer las existencias y detectar faltantes o vencimientos a tiempo.</p></article>
-   <article class="pitch-card"><span class="num">02 · SOLUCIÓN</span><h3>Todo bajo control</h3><p>Una plataforma que reúne inventario, movimientos y alertas de reposición y vencimiento.</p></article>
-   <article class="pitch-card"><span class="num">03 · USUARIO</span><h3>Para el comercio de barrio</h3><p>Diseñada para propietarios, administradores y trabajadores de almacenes y minimarkets.</p></article>
-   <article class="pitch-card"><span class="num">04 · VALOR</span><h3>Información clara y útil</h3><p>Consulta rápida, carga inicial propuesta desde Excel y señales visuales para priorizar tareas.</p></article>
-   <article class="pitch-card"><span class="num">05 · IMPACTO</span><h3>Decidir con anticipación</h3><p>Busca reducir quiebres de stock, pérdidas por vencimiento y tiempo dedicado al control manual.</p></article>
+   <article class="pitch-card"><span class="num">02 · SOLUCIÓN</span><h3>Todo bajo control</h3><p>Inventario, movimientos y alertas de reposición y vencimiento en un solo lugar, desde el computador o el celular.</p></article>
+   <article class="pitch-card"><span class="num">03 · USUARIO</span><h3>Una vista para cada rol</h3><p>El propietario ve el dinero en riesgo; el trabajador consulta y registra en pocos pasos.</p></article>
+   <article class="pitch-card"><span class="num">04 · VALOR</span><h3>Información clara y útil</h3><p>Carga desde Excel o CSV, búsqueda, filtros, ubicación de productos y sugerencia de pedido.</p></article>
+   <article class="pitch-card"><span class="num">05 · IMPACTO</span><h3>Decidir con anticipación</h3><p>Menos quiebres de stock, menos pérdidas por vencimiento y menos tiempo en control manual.</p></article>
   </div>
-  <div class="pitch-bottom"><button class="pitch-cta" onclick="startDemo()">Explorar el prototipo <span aria-hidden="true">→</span></button><span class="pitch-note">Demostración académica · Datos de ejemplo · Funcionalidades en desarrollo</span></div>
+  <div class="pitch-bottom"><button class="pitch-cta" onclick="showLogin()">Explorar el prototipo <span aria-hidden="true">→</span></button><span class="pitch-note">Prototipo académico · Datos de ejemplo guardados solo en este navegador</span></div>
  </div>
 </section>
+
+<section class="login-wrap" id="loginScreen" hidden>
+ <div class="panel" style="max-width:560px;width:100%">
+  <div style="text-align:center;padding:8px 0 6px"><div class="logo" style="margin:auto;background:#edf3ff;color:#2563eb">S</div><h3 style="margin:12px 0 5px">Bienvenido a Stock Inteligente</h3><p class="sub">Elige con qué perfil quieres ingresar. Cada perfil ve la información que necesita.</p></div>
+  <div class="role-grid">
+   <button class="role-card" onclick="login('owner')"><b>👤 Propietario / Administrador</b><small>Dashboard con dinero en riesgo, reportes, sugerencia de pedido, carga de Excel y administración de productos.</small></button>
+   <button class="role-card" onclick="login('worker')"><b>🧺 Trabajador</b><small>Vista simple para el celular: buscar productos, ver dónde están, registrar entradas, ventas y mermas, y revisar alertas.</small></button>
+  </div>
+  <p class="notice" style="text-align:center">Modo demostración: no se piden credenciales. En una versión productiva cada persona tendrá su usuario y contraseña.</p>
+ </div>
+</section>
+
 <div class="app" id="appShell" hidden>
 <aside class="sidebar">
   <div class="brand"><div class="logo">S</div><div><strong>Stock Inteligente</strong><small>Gestión simple para tu negocio</small></div></div>
   <div><div class="nav-label">Menú principal</div><nav class="nav">
-    <button class="active" data-page="dashboard"><span class="ico">▦</span>Dashboard</button>
+    <button class="active" data-page="dashboard"><span class="ico">▦</span>Inicio</button>
     <button data-page="inventory"><span class="ico">▣</span>Inventario</button>
     <button data-page="movements"><span class="ico">⇄</span>Movimientos</button>
     <button data-page="alerts"><span class="ico">⚑</span>Alertas</button>
-    <button data-page="reports"><span class="ico">▥</span>Reportes</button>
+    <button data-page="reports" class="only-owner"><span class="ico">▥</span>Reportes</button>
   </nav></div>
-  <div><div class="nav-label">Administración</div><nav class="nav"><button data-page="access"><span class="ico">⌑</span>Acceso</button><button data-page="users"><span class="ico">♙</span>Usuarios</button><button data-page="import"><span class="ico">⇧</span>Cargar Excel</button></nav></div>
-  <div class="side-note"><b>💡 Consejo del día</b><br>Revisa los productos próximos a vencer para priorizar su venta y reducir pérdidas.</div>
+  <div class="only-owner"><div class="nav-label">Administración</div><nav class="nav"><button data-page="import"><span class="ico">⇧</span>Cargar Excel</button><button data-page="users"><span class="ico">♙</span>Usuarios</button></nav></div>
+  <div class="side-note"><b>💡 Consejo del día</b><br><span id="tipText">Revisa los productos próximos a vencer para priorizar su venta y reducir pérdidas.</span></div>
 </aside>
 <main class="main">
-<header class="topbar"><div class="crumb">Mi negocio <span style="color:#b8c2d0">/</span> <b id="crumb">Dashboard</b></div><div class="topright"><span>Minimarket La Esquina</span><div class="avatar">AD</div></div></header>
+<header class="topbar"><div class="crumb">Mi negocio <span style="color:#b8c2d0">/</span> <b id="crumb">Inicio</b></div><div class="topright"><span>Minimarket La Esquina</span><button class="role-chip" onclick="logout()" title="Cambiar de perfil"><span id="roleLabel">Propietario</span> ⇄</button></div></header>
 <div class="content">
+
 <section class="page active" id="dashboard">
-  <div class="heading"><div><h1>¡Hola! Bienvenido 👋</h1><p>Este es el resumen de tu inventario. Revisa qué necesita atención hoy.</p></div><button class="btn btn-primary" onclick="openModal()">＋ Agregar producto</button></div><div class="panel" style="margin-bottom:17px;background:linear-gradient(110deg,#edf4ff,#f4fbfa);border-color:#dce8f6"><div style="display:flex;gap:15px;align-items:flex-start"><div style="font-size:25px">📦</div><div><b style="font-size:13px">Menos pérdidas, más control y mejores decisiones.</b><p class="sub" style="margin:5px 0 0;line-height:1.6">Stock Inteligente está pensado para propietarios, administradores y trabajadores de almacenes y minimarkets. Centraliza el inventario, ayuda a identificar necesidades de reposición y permite revisar productos próximos a vencer.</p></div></div></div>
+  <div class="heading"><div><h1 id="helloTitle">¡Hola! 👋</h1><p id="helloSub">Este es el resumen de tu inventario. Revisa qué necesita atención hoy.</p></div><div class="pill-row"><button class="btn btn-light only-worker" onclick="openMovement()">＋ Registrar movimiento</button><button class="btn btn-primary only-owner" onclick="openModal()">＋ Agregar producto</button></div></div>
   <div class="cards">
-    <div class="card metric"><div class="metric-top">Productos registrados <span class="metric-icon">▣</span></div><strong id="totalMetric">10</strong><small>En tu inventario actual</small></div>
+    <div class="card metric"><div class="metric-top">Productos registrados <span class="metric-icon">▣</span></div><strong id="totalMetric">—</strong><small>En tu inventario actual</small></div>
     <div class="card metric"><div class="metric-top">Stock bajo <span class="metric-icon" style="background:#fff4df;color:#b7791f">⚑</span></div><strong class="warning" id="lowMetric">—</strong><small>Requieren reposición</small></div>
-    <div class="card metric"><div class="metric-top">Por vencer <span class="metric-icon" style="background:#ffeded;color:#c44545">◷</span></div><strong class="danger" id="expMetric">—</strong><small>En los próximos 15 días</small></div>
-    <div class="card metric"><div class="metric-top">Valor del inventario <span class="metric-icon" style="background:#e8f7f1;color:#138268">$</span></div><strong id="inventoryValue">—</strong><small>Estimado a precio de venta</small></div>
+    <div class="card metric"><div class="metric-top">Vencidos o por vencer <span class="metric-icon" style="background:#ffeded;color:#c44545">◷</span></div><strong class="danger" id="expMetric">—</strong><small id="expMetricSub">Vencidos o en los próximos 15 días</small></div>
+    <div class="card metric only-owner"><div class="metric-top">Dinero en riesgo <span class="metric-icon" style="background:#ffeded;color:#c44545">$</span></div><strong class="risk" id="riskMetric">—</strong><small>A precio de costo: vencidos o vencen en ≤15 días</small></div>
+    <div class="card metric only-worker"><div class="metric-top">Movimientos hoy <span class="metric-icon" style="background:#e8f7f1;color:#138268">⇄</span></div><strong id="todayMoves">—</strong><small>Registrados en esta jornada</small></div>
   </div>
   <div class="dashboard-grid">
-    <div class="panel"><div class="panel-head"><h3>Movimiento de inventario</h3><span class="sub">Últimos 6 meses · datos de ejemplo</span></div><div class="bar-chart">
-      <div class="bar-group"><i class="bar" style="height:45%"></i><i class="bar alt" style="height:62%"></i><span class="bar-label">Jun</span></div>
-      <div class="bar-group"><i class="bar" style="height:58%"></i><i class="bar alt" style="height:70%"></i><span class="bar-label">Jul</span></div>
-      <div class="bar-group"><i class="bar" style="height:48%"></i><i class="bar alt" style="height:78%"></i><span class="bar-label">Ago</span></div>
-      <div class="bar-group"><i class="bar" style="height:69%"></i><i class="bar alt" style="height:60%"></i><span class="bar-label">Sep</span></div>
-      <div class="bar-group"><i class="bar" style="height:75%"></i><i class="bar alt" style="height:86%"></i><span class="bar-label">Oct</span></div>
-      <div class="bar-group"><i class="bar" style="height:64%"></i><i class="bar alt" style="height:72%"></i><span class="bar-label">Nov</span></div>
-    </div><div class="legend"><span><i class="dot" style="background:#9dbcf8"></i>Entradas</span><span><i class="dot" style="background:#22a997"></i>Salidas</span></div></div>
+    <div class="panel"><div class="panel-head"><h3>Entradas y salidas</h3><span class="sub">Últimos 7 días · desde el historial de movimientos</span></div><div class="bar-chart" id="barChart"></div><div class="legend"><span><i class="dot" style="background:#9dbcf8"></i>Entradas (unidades)</span><span><i class="dot" style="background:#22a997"></i>Ventas y mermas (unidades)</span></div></div>
     <div class="panel"><div class="panel-head"><h3>Alertas que requieren atención</h3><span class="sub">Hoy</span></div><div class="alert-list" id="dashboardAlerts"></div></div>
   </div>
-  <div class="panel table-panel"><div class="panel-head"><h3>Productos que necesitan atención</h3><button class="btn btn-light" onclick="navigate('inventory')">Ver inventario completo →</button></div><div class="table-wrap"><table><thead><tr><th>PRODUCTO</th><th>STOCK ACTUAL</th><th>STOCK MÍNIMO</th><th>VENCIMIENTO</th><th>ESTADO</th></tr></thead><tbody id="attentionRows"></tbody></table></div></div>
+  <div class="panel table-panel"><div class="panel-head"><h3>Productos que necesitan atención</h3><button class="btn btn-light" onclick="navigate('inventory')">Ver inventario completo →</button></div><div class="table-wrap"><table><thead><tr><th>PRODUCTO</th><th>STOCK</th><th>MÍNIMO</th><th>UBICACIÓN</th><th>VENCIMIENTO</th><th>ESTADO</th></tr></thead><tbody id="attentionRows"></tbody></table></div></div>
 </section>
+
 <section class="page" id="inventory">
-  <div class="heading"><div><h1>Inventario</h1><p>Consulta y administra los productos de tu negocio.</p></div><button class="btn btn-primary" onclick="openModal()">＋ Agregar producto</button></div>
-  <div class="toolbar"><div class="searchrow"><input class="search" id="searchInventory" placeholder="Buscar por código, nombre o categoría…" oninput="renderInventory()"><select class="search" id="filterInventory" onchange="renderInventory()"><option value="all">Todos los estados</option><option value="low">Stock bajo</option><option value="critical">Vencimiento crítico</option><option value="preventive">Vencimiento preventivo</option><option value="upcoming">Vencimiento próximo</option><option value="ok">Sin alerta</option></select></div><span class="sub" id="inventoryCount">— productos</span></div>
-  <div class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>CÓDIGO</th><th>PRODUCTO</th><th>CATEGORÍA</th><th>STOCK</th><th>MÍNIMO</th><th>PRECIO VENTA</th><th>VENCIMIENTO</th><th>ESTADO</th></tr></thead><tbody id="inventoryRows"></tbody></table></div></div>
+  <div class="heading"><div><h1>Inventario</h1><p>Consulta los productos de tu negocio y dónde están ubicados.</p></div><button class="btn btn-primary only-owner" onclick="openModal()">＋ Agregar producto</button></div>
+  <div class="toolbar"><div class="searchrow"><input class="search" id="searchInventory" placeholder="Buscar por código, nombre, categoría o ubicación…" oninput="renderInventory()"><select class="search" id="filterCategory" onchange="renderInventory()" style="min-width:150px"></select><select class="search" id="filterInventory" onchange="renderInventory()" style="min-width:170px"><option value="all">Todos los estados</option><option value="low">Stock bajo</option><option value="expired">Vencido</option><option value="critical">Vencimiento crítico</option><option value="preventive">Vencimiento preventivo</option><option value="upcoming">Vencimiento próximo</option><option value="ok">Sin alerta</option></select></div><span class="sub" id="inventoryCount">— productos</span></div>
+  <div class="panel table-panel"><div class="table-wrap"><table><thead id="invHead"></thead><tbody id="inventoryRows"></tbody></table></div></div>
 </section>
+
 <section class="page" id="movements">
   <div class="heading"><div><h1>Movimientos</h1><p>Registra entradas, ventas y mermas para mantener el stock actualizado.</p></div><button class="btn btn-primary" onclick="openMovement()">＋ Registrar movimiento</button></div>
-  <div class="panel table-panel"><div class="panel-head"><h3>Historial de movimientos</h3><span class="sub">Registros de demostración</span></div><div class="table-wrap"><table><thead><tr><th>FECHA</th><th>PRODUCTO</th><th>TIPO</th><th>CANTIDAD</th><th>RESPONSABLE</th></tr></thead><tbody id="movementRows"><tr><td>08/11/2026</td><td>Arroz grado 1 kg</td><td><span class="tag ok">Entrada</span></td><td>+20</td><td>Administrador</td></tr><tr><td>08/11/2026</td><td>Leche entera 1 L</td><td><span class="tag exp">Venta</span></td><td>-4</td><td>Vendedor</td></tr><tr><td>07/11/2026</td><td>Galletas chocolate</td><td><span class="tag low">Merma</span></td><td>-2</td><td>Administrador</td></tr></tbody></table></div></div>
-  <p class="notice">En este prototipo, los movimientos agregados actualizan el stock en pantalla. La información no se guarda en una base de datos permanente.</p>
+  <div class="panel table-panel"><div class="panel-head"><h3>Historial de movimientos</h3><span class="sub" id="movCount"></span></div><div class="table-wrap"><table><thead><tr><th>FECHA</th><th>PRODUCTO</th><th>TIPO</th><th>CANTIDAD</th><th>STOCK RESULTANTE</th><th>RESPONSABLE</th></tr></thead><tbody id="movementRows"></tbody></table></div></div>
+  <p class="notice">Cada movimiento actualiza el stock, recalcula las alertas y queda guardado en este navegador con el perfil que lo registró.</p>
 </section>
+
 <section class="page" id="alerts">
   <div class="heading"><div><h1>Centro de alertas</h1><p>Identifica a tiempo los productos que necesitan reposición o revisión.</p></div></div>
-  <div class="cards"><div class="card metric"><div class="metric-top">Stock bajo</div><strong class="warning" id="lowAlertCount">—</strong><small>Stock actual ≤ stock mínimo</small></div><div class="card metric"><div class="metric-top">Vencimiento crítico</div><strong class="danger" id="criticalCount">—</strong><small>3 días o menos</small></div><div class="card metric"><div class="metric-top">Vencimiento preventivo</div><strong class="warning" id="preventiveCount">—</strong><small>Entre 4 y 7 días</small></div><div class="card metric"><div class="metric-top">Vencimiento próximo</div><strong id="upcomingCount">—</strong><small>Entre 8 y 15 días</small></div></div>
-  <div class="panel"><div class="panel-head"><h3>Detalle de alertas</h3><span class="sub">Clasificación automática de ejemplo</span></div><div class="alert-list" id="allAlerts"></div></div>
-  <p class="notice">Reglas del prototipo: stock bajo cuando stock actual ≤ stock mínimo. Vencimiento crítico: 3 días o menos; preventivo: entre 4 y 7 días; próximo: entre 8 y 15 días.</p>
+  <div class="cards" style="grid-template-columns:repeat(5,1fr)"><div class="card metric"><div class="metric-top">Stock bajo</div><strong class="warning" id="lowAlertCount">—</strong><small>Stock ≤ mínimo</small></div><div class="card metric"><div class="metric-top">Vencidos</div><strong class="danger" id="expiredCount">—</strong><small>Retirar de la venta</small></div><div class="card metric"><div class="metric-top">Crítico</div><strong class="danger" id="criticalCount">—</strong><small>3 días o menos</small></div><div class="card metric"><div class="metric-top">Preventivo</div><strong class="warning" id="preventiveCount">—</strong><small>Entre 4 y 7 días</small></div><div class="card metric"><div class="metric-top">Próximo</div><strong id="upcomingCount">—</strong><small>Entre 8 y 15 días</small></div></div>
+  <div class="panel"><div class="panel-head"><h3>Detalle de alertas</h3><span class="sub">Ordenadas por urgencia · con ubicación del producto</span></div><div class="alert-list" id="allAlerts"></div></div>
+  <p class="notice">Reglas: stock bajo cuando stock actual ≤ stock mínimo. Vencido: fecha anterior a hoy. Crítico: 0 a 3 días; preventivo: 4 a 7 días; próximo: 8 a 15 días. Las fechas se calculan respecto del día de hoy.</p>
 </section>
+
 <section class="page" id="reports">
-  <div class="heading"><div><h1>Reportes</h1><p>Indicadores básicos para apoyar las decisiones de compra y reposición.</p></div><button class="btn btn-light" onclick="window.print()">Imprimir reporte</button></div>
-  <div class="report-cards"><div class="report-box"><small>Unidades disponibles</small><strong id="unitsReport">—</strong><small>Sumatoria del stock actual</small></div><div class="report-box"><small>Productos con stock normal</small><strong id="normalReport">—</strong><small>Sobre su stock mínimo</small></div><div class="report-box"><small>Productos con alerta</small><strong id="alertReport">—</strong><small>Stock bajo o próximos a vencer</small></div></div>
-  <div class="panel" style="margin-top:16px"><h3>¿Cómo usar este reporte?</h3><p class="sub" style="line-height:1.7">Prioriza la reposición de productos con stock bajo. Revisa primero los vencimientos críticos y considera acciones como promociones o ajustes de compra para reducir pérdidas. Los indicadores presentados utilizan datos demostrativos.</p></div>
+  <div class="heading"><div><h1>Reportes</h1><p>Indicadores para decidir compras, reposición y acciones sobre productos en riesgo.</p></div><button class="btn btn-light" onclick="window.print()">Imprimir reporte</button></div>
+  <div class="report-cards"><div class="report-box"><small>Valor del inventario a costo</small><strong id="costReport">—</strong><small>Dinero invertido en mercadería</small></div><div class="report-box"><small>Valor del inventario a precio de venta</small><strong id="saleReport">—</strong><small>Venta potencial del stock actual</small></div><div class="report-box"><small>Dinero en riesgo</small><strong class="risk" id="riskReport">—</strong><small>Vencidos o vencen en ≤15 días (a costo)</small></div></div>
+  <div class="panel table-panel" style="margin-top:16px"><div class="panel-head"><h3>🛒 Sugerencia de pedido</h3><button class="btn btn-light" onclick="exportOrder()">Descargar pedido (CSV)</button></div><div class="table-wrap"><table><thead><tr><th>PRODUCTO</th><th>CATEGORÍA</th><th>STOCK</th><th>MÍNIMO</th><th>CANTIDAD SUGERIDA</th><th>COSTO ESTIMADO</th></tr></thead><tbody id="orderRows"></tbody></table></div><p class="notice" style="padding:0 19px 14px">Regla: pedir hasta llegar al doble del stock mínimo (cantidad sugerida = 2 × mínimo − stock actual).</p></div>
+  <div class="panel table-panel" style="margin-top:16px"><div class="panel-head"><h3>⏰ Dinero comprometido en productos por vencer</h3><span class="sub">Prioriza promociones o devoluciones</span></div><div class="table-wrap"><table><thead><tr><th>PRODUCTO</th><th>UNIDADES</th><th>VENCE</th><th>ESTADO</th><th>VALOR A COSTO</th><th>ACCIÓN SUGERIDA</th></tr></thead><tbody id="riskRows"></tbody></table></div></div>
 </section>
-<section class="page" id="access">
-  <div class="heading"><div><h1>Acceso al sistema</h1><p>Representación del ingreso de usuario y selección del perfil.</p></div></div>
-  <div class="panel" style="max-width:650px;margin:0 auto"><div style="text-align:center;padding:12px 0 18px"><div class="logo" style="margin:auto;background:#edf3ff;color:#2563eb">S</div><h3 style="margin:12px 0 5px">Bienvenido a Stock Inteligente</h3><p class="sub">Tu negocio organizado, tus productos bajo control.</p></div><div class="formgrid"><div class="field" style="grid-column:1/-1"><label>Correo o nombre de usuario</label><input placeholder="usuario@tunegocio.cl" id="demoUser"></div><div class="field" style="grid-column:1/-1"><label>Contraseña</label><input type="password" placeholder="••••••••" id="demoPass"></div><div class="field" style="grid-column:1/-1"><label>Perfil para la demostración</label><select id="demoRole"><option>Propietario / Administrador</option><option>Trabajador</option></select></div></div><button class="btn btn-primary" style="width:100%;margin-top:16px" onclick="demoLogin()">Ingresar a la demostración</button><p id="loginMessage" class="notice" style="text-align:center">Pantalla ilustrativa. No valida credenciales ni inicia una sesión real.</p></div>
-</section>
+
 <section class="page" id="users">
-  <div class="heading"><div><h1>Usuarios y roles</h1><p>Organiza el acceso según las responsabilidades del equipo.</p></div></div>
-  <div class="panel table-panel"><div class="panel-head"><h3>Usuarios registrados</h3><span class="sub">Ejemplo de estructura</span></div><div class="table-wrap"><table><thead><tr><th>USUARIO</th><th>ROL</th><th>PERMISOS PRINCIPALES</th><th>ESTADO</th></tr></thead><tbody><tr><td>Administrador del negocio</td><td>Dueño / Administrador</td><td>Gestionar productos, usuarios, movimientos y reportes</td><td><span class="tag ok">Activo</span></td></tr><tr><td>Vendedor de turno</td><td>Trabajador</td><td>Consultar inventario y registrar movimientos</td><td><span class="tag ok">Activo</span></td></tr></tbody></table></div></div>
-  <p class="notice">La autenticación y los permisos son una representación visual. No existe inicio de sesión real en esta versión.</p>
+  <div class="heading"><div><h1>Usuarios y roles</h1><p>Cada perfil ve solo lo que necesita para su trabajo.</p></div></div>
+  <div class="panel table-panel"><div class="panel-head"><h3>Permisos por perfil</h3><span class="sub">Aplicados en esta demostración</span></div><div class="table-wrap"><table><thead><tr><th>FUNCIÓN</th><th>PROPIETARIO / ADMINISTRADOR</th><th>TRABAJADOR</th></tr></thead><tbody>
+  <tr><td>Consultar inventario, búsqueda y ubicación</td><td>✓</td><td>✓</td></tr>
+  <tr><td>Registrar entradas, ventas y mermas</td><td>✓</td><td>✓</td></tr>
+  <tr><td>Ver alertas de stock y vencimiento</td><td>✓</td><td>✓</td></tr>
+  <tr><td>Ver precios, valor del inventario y dinero en riesgo</td><td>✓</td><td>—</td></tr>
+  <tr><td>Agregar productos y cargar Excel</td><td>✓</td><td>—</td></tr>
+  <tr><td>Reportes y sugerencia de pedido</td><td>✓</td><td>—</td></tr>
+  </tbody></table></div></div>
+  <div class="panel" style="margin-top:16px"><h3>Datos de la demostración</h3><p class="sub" style="line-height:1.6">Los productos y movimientos se guardan en este navegador. Puedes volver a los datos de ejemplo cuando quieras (útil antes de una presentación).</p><div class="pill-row"><button class="btn btn-light" onclick="exportBackup()">⬇ Descargar respaldo</button><label class="btn btn-light" style="display:inline-block">⬆ Restaurar respaldo<input type="file" accept=".json" style="display:none" onchange="importBackup(this)"></label><button class="btn btn-light" onclick="resetData()">Restablecer datos de ejemplo</button></div><p class="sub" id="backupInfo" style="margin-top:10px"></p></div>
+  <p class="notice">El respaldo se guarda como archivo en tu dispositivo y permite recuperar la información si se borran los datos del navegador o al cambiar de equipo. Pendiente para la versión productiva: inicio de sesión con contraseña, base de datos en la nube con conexión cifrada y respaldo automático diario.</p>
 </section>
+
 <section class="page" id="import">
-  <div class="heading"><div><h1>Cargar inventario desde Excel</h1><p>Prepara la información de tus productos para incorporarla al sistema.</p></div></div>
-  <div class="panel"><h3>1. Seleccionar archivo</h3><p class="sub" style="line-height:1.6">La estructura esperada contempla código, producto, categoría, stock actual, stock mínimo, precio de compra, precio de venta y fecha de vencimiento.</p>
-  <div style="border:1.5px dashed #b9c9df;border-radius:12px;padding:25px;text-align:center;margin-top:15px"><div style="font-size:30px">📊</div><b style="font-size:13px;display:block;margin:9px">Selecciona tu archivo Excel o CSV</b><span class="sub">.xlsx, .xls o .csv</span><div style="margin-top:15px"><input type="file" id="excelFile" accept=".xlsx,.xls,.csv" style="font-size:11px" onchange="fileSelected(this)"></div><p id="fileMessage" class="sub"></p></div>
-  <div id="importPreview" style="display:none;margin-top:20px"><div class="panel-head"><h3>2. Revisión de estructura y vista previa</h3><span class="tag low">Demostración</span></div><div class="alert" style="margin-bottom:12px"><span class="alert-symbol">ℹ️</span><div><b>Validaciones contempladas</b><small>Columnas requeridas · cantidades y fechas · códigos duplicados · vista previa antes de confirmar.</small></div></div><div class="table-wrap"><table><thead><tr><th>CÓDIGO</th><th>PRODUCTO</th><th>CATEGORÍA</th><th>STOCK</th><th>MÍNIMO</th><th>VENCIMIENTO</th><th>VALIDACIÓN</th></tr></thead><tbody id="previewRows"></tbody></table></div><div class="modal-actions"><button class="btn btn-light" onclick="resetImport()">Cancelar</button><button class="btn btn-primary" onclick="confirmImport()">Confirmar vista previa</button></div><p id="importResult" class="sub"></p></div>
-  <div class="notice">Alcance de esta maqueta: el flujo de revisión y la vista previa se representan de forma demostrativa. La lectura real de archivos Excel (.xlsx/.xls), la validación automática completa y la persistencia en una base de datos están pendientes de desarrollo.</div></div>
+  <div class="heading"><div><h1>Cargar inventario desde Excel</h1><p>Incorpora o actualiza tus productos a partir de una planilla.</p></div><button class="btn btn-light" onclick="downloadTemplate()">Descargar plantilla (CSV)</button></div>
+  <div class="panel"><h3>1. Seleccionar archivo</h3><p class="sub" style="line-height:1.6">Columnas reconocidas: <b>código, producto, categoría, stock, mínimo</b> (obligatorias) y precio costo, precio venta, vencimiento, ubicación (opcionales). Las fechas pueden ir como AAAA-MM-DD o DD-MM-AAAA.</p>
+  <label style="display:block;border:1.5px dashed #b9c9df;border-radius:12px;padding:25px;text-align:center;margin-top:15px;cursor:pointer"><div style="font-size:30px">📊</div><b style="font-size:13px;display:block;margin:9px">Selecciona tu archivo Excel o CSV</b><span class="sub">.xlsx, .xls o .csv</span><div style="margin-top:15px"><input type="file" id="excelFile" accept=".xlsx,.xls,.csv" style="font-size:11px" onchange="fileSelected(this)"></div><p id="fileMessage" class="sub"></p></label>
+  <div id="importPreview" style="display:none;margin-top:20px"><div class="panel-head"><h3>2. Revisión y vista previa</h3><span class="sub" id="importSummary"></span></div><div class="table-wrap"><table><thead><tr><th>FILA</th><th>CÓDIGO</th><th>PRODUCTO</th><th>CATEGORÍA</th><th>STOCK</th><th>MÍNIMO</th><th>VENCIMIENTO</th><th>UBICACIÓN</th><th>RESULTADO</th></tr></thead><tbody id="previewRows"></tbody></table></div><div class="modal-actions"><button class="btn btn-light" onclick="resetImport()">Cancelar</button><button class="btn btn-primary" id="confirmBtn" onclick="confirmImport()">Importar filas válidas</button></div></div>
+  <div class="notice">La lectura se hace en tu navegador: el archivo no se envía a ningún servidor. Las filas con errores no se importan; si un código ya existe, se actualizan sus datos.</div></div>
 </section>
 </div></main></div>
+
 <div class="modal-bg" id="productModal"><div class="modal"><h3>Agregar producto</h3><div class="formgrid">
-<div class="field"><label>Código del producto</label><input id="pCode" placeholder="Ej. AB-011"></div>
-<div class="field"><label>Nombre del producto</label><input id="pName" placeholder="Ej. Fideos 400 g"></div>
-<div class="field"><label>Categoría</label><input id="pCategory" placeholder="Ej. Abarrotes"></div>
-<div class="field"><label>Stock actual</label><input id="pStock" type="number" min="0" placeholder="0"></div>
-<div class="field"><label>Stock mínimo</label><input id="pMin" type="number" min="0" placeholder="5"></div>
+<div class="field"><label>Código del producto</label><input id="pCode" placeholder="Ej. AB-013"></div>
+<div class="field"><label>Nombre del producto *</label><input id="pName" placeholder="Ej. Fideos 400 g"></div>
+<div class="field"><label>Categoría *</label><input id="pCategory" placeholder="Ej. Abarrotes"></div>
+<div class="field"><label>Ubicación</label><input id="pLoc" placeholder="Ej. Estante 2"></div>
+<div class="field"><label>Stock actual *</label><input id="pStock" type="number" min="0" placeholder="0"></div>
+<div class="field"><label>Stock mínimo *</label><input id="pMin" type="number" min="0" placeholder="5"></div>
+<div class="field"><label>Precio de costo ($)</label><input id="pCost" type="number" min="0" placeholder="1000"></div>
 <div class="field"><label>Precio de venta ($)</label><input id="pPrice" type="number" min="0" placeholder="1500"></div>
 <div class="field"><label>Fecha de vencimiento</label><input id="pExpiry" type="date"></div>
-</div><div class="modal-actions"><button class="btn btn-light" onclick="closeModal()">Cancelar</button><button class="btn btn-primary" onclick="addProduct()">Guardar producto</button></div></div></div>
+</div><p id="pError" class="err-cell" style="font-size:11px;margin:10px 0 0"></p><div class="modal-actions"><button class="btn btn-light" onclick="closeModal()">Cancelar</button><button class="btn btn-primary" onclick="addProduct()">Guardar producto</button></div></div></div>
 <div class="modal-bg" id="movementModal"><div class="modal"><h3>Registrar movimiento</h3><div class="formgrid">
-<div class="field" style="grid-column:1/-1"><label>Producto</label><select id="mProduct"></select></div>
-<div class="field"><label>Tipo de movimiento</label><select id="mType"><option value="entrada">Entrada</option><option value="venta">Venta</option><option value="merma">Merma</option></select></div>
-<div class="field"><label>Cantidad</label><input id="mQty" type="number" min="1" placeholder="1"></div>
-</div><div class="modal-actions"><button class="btn btn-light" onclick="closeMovement()">Cancelar</button><button class="btn btn-primary" onclick="saveMovement()">Registrar</button></div></div></div>
+<div class="field" style="grid-column:1/-1"><label>Buscar producto</label><input id="mSearch" placeholder="Escribe para filtrar…" oninput="fillMovementProducts()"></div>
+<div class="field" style="grid-column:1/-1"><label>Producto</label><select id="mProduct" onchange="movementHint()"></select><small class="sub" id="mHint"></small></div>
+<div class="field"><label>Tipo de movimiento</label><select id="mType"><option value="venta">Venta</option><option value="entrada">Entrada</option><option value="merma">Merma</option></select></div>
+<div class="field"><label>Cantidad</label><input id="mQty" type="number" min="1" value="1"></div>
+</div><p id="mError" class="err-cell" style="font-size:11px;margin:10px 0 0"></p><div class="modal-actions"><button class="btn btn-light" onclick="closeMovement()">Cancelar</button><button class="btn btn-primary" onclick="saveMovement()">Registrar</button></div></div></div>
+<div class="toast" id="toast"></div>
 <script>
-const products=[
- {code:"AB-001",name:"Arroz grado 1 kg",cat:"Abarrotes",stock:24,min:10,price:1490,expiry:"2027-04-15"},
- {code:"LA-002",name:"Leche entera 1 L",cat:"Lácteos",stock:12,min:8,price:1190,expiry:"2026-11-10"},
- {code:"AB-003",name:"Aceite vegetal 900 ml",cat:"Abarrotes",stock:3,min:8,price:2490,expiry:"2027-02-20"},
- {code:"AB-004",name:"Fideos spaghetti 400 g",cat:"Abarrotes",stock:32,min:12,price:890,expiry:"2027-06-10"},
- {code:"LA-005",name:"Yogur natural 125 g",cat:"Lácteos",stock:18,min:10,price:590,expiry:"2026-11-14"},
- {code:"GO-006",name:"Galletas chocolate",cat:"Golosinas",stock:5,min:5,price:990,expiry:"2026-11-20"},
- {code:"CO-007",name:"Atún en conserva",cat:"Conservas",stock:16,min:6,price:1790,expiry:"2027-09-01"},
- {code:"BE-008",name:"Jugo néctar 1 L",cat:"Bebidas",stock:7,min:10,price:1390,expiry:"2026-11-18"},
- {code:"BE-009",name:"Café instantáneo 170 g",cat:"Bebidas",stock:9,min:5,price:4990,expiry:"2027-08-12"},
- {code:"AB-010",name:"Harina 1 kg",cat:"Abarrotes",stock:4,min:8,price:1090,expiry:"2027-01-30"}
-];
+const STORE="stockInteligente_v2";
 const $=id=>document.getElementById(id);
-function daysTo(date){if(!date)return Infinity;const a=new Date();a.setHours(0,0,0,0);return Math.ceil((new Date(date+"T00:00:00")-a)/86400000)}
-function expiryStatus(p){let d=daysTo(p.expiry);if(d>=0&&d<=3)return ["Vencimiento crítico","critical"];if(d>=4&&d<=7)return ["Vencimiento preventivo","preventive"];if(d>=8&&d<=15)return ["Vencimiento próximo","upcoming"];return null}
-function status(p){if(p.stock<=p.min)return ["Stock bajo","low"];return expiryStatus(p)||["Normal","ok"]}
-function statusLabel(p){let labels=[];if(p.stock<=p.min)labels.push("Stock bajo");let exp=expiryStatus(p);if(exp)labels.push(exp[0]);return labels.join(" + ")||"Normal"}
-function money(n){return "$"+Number(n).toLocaleString("es-CL")}
-function renderInventory(){let q=($("searchInventory")?.value||"").toLowerCase(),f=$("filterInventory")?.value||"all";let rows=products.filter(p=>(p.code+" "+p.name+" "+p.cat).toLowerCase().includes(q)).filter(p=>f==="all"||status(p)[1]===f);$("inventoryRows").innerHTML=rows.map(p=>{let st=status(p);return `<tr><td>${p.code||"—"}</td><td class="product">${p.name}</td><td>${p.cat}</td><td>${p.stock}</td><td>${p.min}</td><td>${money(p.price)}</td><td>${p.expiry||"—"}</td><td><span class="tag ${st[1]}">${statusLabel(p)}</span></td></tr>`}).join("")||'<tr><td colspan="8" class="empty">No se encontraron productos.</td></tr>';$("inventoryCount").textContent=rows.length+" productos"}
-function renderAttention(){let rows=products.filter(p=>p.stock<=p.min||expiryStatus(p)).slice(0,6);$("attentionRows").innerHTML=rows.map(p=>{let s=status(p);return `<tr><td class="product">${p.name}</td><td>${p.stock}</td><td>${p.min}</td><td>${p.expiry||"—"}</td><td><span class="tag ${s[1]}">${statusLabel(p)}</span></td></tr>`}).join("")||'<tr><td colspan="5" class="empty">No hay productos que requieran atención.</td></tr>'}
-function renderAlerts(){
- let low=products.filter(p=>p.stock<=p.min), critical=products.filter(p=>expiryStatus(p)?.[1]==="critical"), preventive=products.filter(p=>expiryStatus(p)?.[1]==="preventive"), upcoming=products.filter(p=>expiryStatus(p)?.[1]==="upcoming"), exp=[...critical,...preventive,...upcoming];
- $("lowMetric").textContent=low.length;$("lowAlertCount").textContent=low.length;$("expMetric").textContent=exp.length;$("criticalCount").textContent=critical.length;$("preventiveCount").textContent=preventive.length;$("upcomingCount").textContent=upcoming.length;
- const lowHtml=low.map(p=>`<div class="alert"><span class="alert-symbol">📦</span><div><b>${p.name}</b><small>Stock bajo · quedan ${p.stock} unidades (mínimo ${p.min})</small></div></div>`);
- const expHtml=exp.map(p=>{let st=expiryStatus(p);return `<div class="alert ${st[1]==="critical"?"red":""}"><span class="alert-symbol">⏰</span><div><b>${p.name}</b><small>${st[0]} · ${daysTo(p.expiry)===0?"vence hoy":"vence en "+daysTo(p.expiry)+" días"} · ${p.stock} unidades</small></div></div>`});
- $("allAlerts").innerHTML=[...lowHtml,...expHtml].join("")||'<div class="empty">No hay alertas pendientes.</div>';
- $("dashboardAlerts").innerHTML=[...lowHtml,...expHtml].slice(0,4).join("")||'<div class="alert green"><span class="alert-symbol">✓</span><div><b>Todo en orden</b><small>No hay productos que requieran atención.</small></div></div>';
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=n=>"$"+Math.round(Number(n)||0).toLocaleString("es-CL");
+function today(){const a=new Date();a.setHours(0,0,0,0);return a}
+function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function plusDays(n){const d=today();d.setDate(d.getDate()+n);return iso(d)}
+function fmtDate(s){if(!s)return "—";const [y,m,d]=s.split("-");return `${d}-${m}-${y}`}
+function seed(){
+ const P=[["AB-001","Arroz grado 1 kg","Abarrotes",24,10,1050,1490,120,"Estante 1"],
+ ["LA-002","Leche entera 1 L","Lácteos",6,8,850,1190,-1,"Refrigerador"],
+ ["AB-003","Aceite vegetal 900 ml","Abarrotes",3,8,1790,2490,60,"Estante 1"],
+ ["AB-004","Fideos spaghetti 400 g","Abarrotes",32,12,620,890,180,"Estante 2"],
+ ["LA-005","Yogur natural 125 g","Lácteos",18,10,400,590,2,"Refrigerador"],
+ ["GO-006","Galletas chocolate","Golosinas",9,5,690,990,6,"Mesón caja"],
+ ["CO-007","Atún en conserva","Conservas",16,6,1250,1790,270,"Estante 3"],
+ ["BE-008","Jugo néctar 1 L","Bebidas",7,10,950,1390,11,"Bodega"],
+ ["BE-009","Café instantáneo 170 g","Bebidas",9,5,3600,4990,240,"Estante 3"],
+ ["AB-010","Harina 1 kg","Abarrotes",4,8,760,1090,45,"Bodega"],
+ ["PA-011","Pan de molde blanco","Panadería",8,4,1450,2090,3,"Estante 2"],
+ ["LA-012","Queso laminado 250 g","Lácteos",10,5,1990,2790,9,"Refrigerador"]];
+ const products=P.map(p=>({code:p[0],name:p[1],cat:p[2],stock:p[3],min:p[4],cost:p[5],price:p[6],expiry:plusDays(p[7]),loc:p[8]}));
+ const M=[[-6,"AB-004","entrada",24],[-6,"LA-002","venta",5],[-5,"BE-008","venta",6],[-5,"AB-001","entrada",20],[-4,"GO-006","merma",2],[-4,"LA-005","venta",7],[-3,"LA-012","entrada",10],[-3,"AB-003","venta",5],[-2,"PA-011","entrada",12],[-2,"PA-011","venta",4],[-1,"AB-010","venta",4],[-1,"LA-002","venta",3],[0,"LA-005","entrada",12],[0,"BE-008","venta",2]];
+ const moves=M.map(m=>{const p=products.find(x=>x.code===m[1]);return {date:plusDays(m[0]),code:m[1],name:p.name,type:m[2],qty:m[3],after:null,who:m[2]==="entrada"?"Administrador":"Trabajador"}}).reverse();
+ return {products,moves,seededOn:iso(today())};
 }
-function renderReports(){$("unitsReport").textContent=products.reduce((a,p)=>a+p.stock,0);$("normalReport").textContent=products.filter(p=>p.stock>p.min&&!expiryStatus(p)).length;$("alertReport").textContent=products.filter(p=>p.stock<=p.min||expiryStatus(p)).length}
-function refresh(){ $("totalMetric").textContent=products.length;$("inventoryValue").textContent=money(products.reduce((a,p)=>a+(Number(p.stock)||0)*(Number(p.price)||0),0));renderInventory();renderAttention();renderAlerts();renderReports()}
-function startDemo(){$("pitchScreen").hidden=true;$("appShell").hidden=false;window.scrollTo({top:0,behavior:"smooth"})}
-function navigate(page){document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));$(page).classList.add("active");document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));$("crumb").textContent=document.querySelector(`[data-page="${page}"]`).textContent.trim();window.scrollTo({top:0,behavior:"smooth"})}
+let db=load();
+function load(){try{const d=JSON.parse(localStorage.getItem(STORE));if(d&&Array.isArray(d.products))return d}catch(e){}return seed()}
+function save(){try{localStorage.setItem(STORE,JSON.stringify(db))}catch(e){}}
+let role=null;
+function toast(msg,err){const t=$("toast");t.textContent=msg;t.className="toast show"+(err?" err":"");clearTimeout(t._h);t._h=setTimeout(()=>t.className="toast",3200)}
+function daysTo(date){if(!date)return Infinity;return Math.round((new Date(date+"T00:00:00")-today())/86400000)}
+function expiryStatus(p){const d=daysTo(p.expiry);if(d===Infinity)return null;if(d<0)return ["Vencido","expired"];if(d<=3)return ["Vencimiento crítico","critical"];if(d<=7)return ["Vencimiento preventivo","preventive"];if(d<=15)return ["Vencimiento próximo","upcoming"];return null}
+function statuses(p){const s=[];const e=expiryStatus(p);if(e)s.push(e);if(p.stock<=p.min)s.push(["Stock bajo","low"]);return s.length?s:[["Normal","ok"]]}
+function tags(p){return statuses(p).map(s=>`<span class="tag ${s[1]}">${s[0]}</span>`).join(" ")}
+const urg={expired:0,critical:1,low:2,preventive:3,upcoming:4,ok:9};
+function urgency(p){return Math.min(...statuses(p).map(s=>urg[s[1]]))}
+function atRisk(p){const d=daysTo(p.expiry);return d<=15&&p.stock>0}
+function expText(p){const d=daysTo(p.expiry);if(d===Infinity)return "—";if(d<0)return `${fmtDate(p.expiry)} (venció hace ${-d} día${d===-1?"":"s"})`;if(d===0)return `${fmtDate(p.expiry)} (vence hoy)`;return `${fmtDate(p.expiry)} (${d} día${d===1?"":"s"})`}
+/* ---------- navegación y perfiles ---------- */
+function showLogin(){$("pitchScreen").hidden=true;$("loginScreen").hidden=false;$("appShell").hidden=true;window.scrollTo(0,0)}
+function login(r){role=r;$("loginScreen").hidden=true;$("appShell").hidden=false;
+ document.querySelectorAll(".only-owner").forEach(e=>e.hidden=r!=="owner");document.querySelectorAll(".only-worker").forEach(e=>e.hidden=r!=="worker");
+ $("roleLabel").textContent=r==="owner"?"Propietario":"Trabajador";
+ $("helloTitle").textContent=r==="owner"?"¡Hola! Bienvenido 👋":"¡Hola! Buen turno 👋";
+ $("helloSub").textContent=r==="owner"?"Revisa qué necesita atención hoy y cuánto dinero está en riesgo.":"Consulta, registra y revisa las alertas en pocos pasos.";
+ $("tipText").textContent=r==="owner"?"Revisa el dinero en riesgo cada semana y define promociones para los productos por vencer.":"Registra cada venta o merma apenas ocurra: así las alertas siempre estarán al día.";
+ navigate("dashboard");refresh()}
+function logout(){role=null;showLogin()}
+function navigate(page){document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));$(page).classList.add("active");document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));const b=document.querySelector(`.nav [data-page="${page}"]`);$("crumb").textContent=b?[...b.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join("").trim():"";window.scrollTo({top:0,behavior:"smooth"})}
 document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>navigate(b.dataset.page)));
-function openModal(){$("productModal").classList.add("show")}function closeModal(){$("productModal").classList.remove("show")}
-function addProduct(){let name=$("pName").value.trim(),cat=$("pCategory").value.trim(),stock=Number($("pStock").value),min=Number($("pMin").value),price=Number($("pPrice").value);if(!name||!cat||$("pStock").value===""||$("pMin").value===""){alert("Completa nombre, categoría y cantidades.");return}let code=$("pCode").value.trim()||("PR-"+String(products.length+1).padStart(3,"0"));if(products.some(p=>p.code===code)){alert("Ese código ya existe. Revisa el código del producto.");return}products.push({code,name,cat,stock,min,price,expiry:$("pExpiry").value});["pCode","pName","pCategory","pStock","pMin","pPrice","pExpiry"].forEach(id=>$(id).value="");closeModal();refresh();alert("Producto agregado al prototipo.")}
-function openMovement(){$("mProduct").innerHTML=products.map((p,i)=>`<option value="${i}">${p.name}</option>`).join("");$("movementModal").classList.add("show")}function closeMovement(){$("movementModal").classList.remove("show")}
-function saveMovement(){let i=Number($("mProduct").value),type=$("mType").value,qty=Number($("mQty").value);if(!qty||qty<1){alert("Ingresa una cantidad válida.");return}let p=products[i],delta=type==="entrada"?qty:-qty;if(p.stock+delta<0){alert("No hay stock suficiente para registrar esta salida.");return}p.stock+=delta;let tr=document.createElement("tr");let label=type==="entrada"?"Entrada":type==="venta"?"Venta":"Merma";tr.innerHTML=`<td>${new Date().toLocaleDateString("es-CL")}</td><td>${p.name}</td><td><span class="tag ${type==="entrada"?"ok":type==="venta"?"exp":"low"}">${label}</span></td><td>${delta>0?"+":""}${delta}</td><td>Administrador</td>`;$("movementRows").prepend(tr);$("mQty").value="";closeMovement();refresh();alert("Movimiento registrado y stock actualizado en pantalla.")}
-function fileSelected(input){if(!input.files.length)return;const file=input.files[0];$("fileMessage").textContent="Archivo seleccionado: "+file.name;$("importPreview").style.display="block";let sample=products.slice(0,4);$("previewRows").innerHTML=sample.map((p,i)=>`<tr><td>${p.code}</td><td>${p.name}</td><td>${p.cat}</td><td>${p.stock}</td><td>${p.min}</td><td>${p.expiry||"—"}</td><td><span class="tag ${i===2?"low":"ok"}">${i===2?"Revisar stock":"Registro de ejemplo"}</span></td></tr>`).join("");$("importResult").textContent="La vista previa utiliza registros demostrativos; no corresponde a una lectura real del archivo seleccionado."}
-function resetImport(){$("excelFile").value="";$("fileMessage").textContent="";$("importPreview").style.display="none";$("importResult").textContent=""}
-function confirmImport(){$("importResult").textContent="Vista previa revisada. La confirmación no incorpora registros reales: la importación y persistencia están pendientes de desarrollo."}
-function demoLogin(){$("loginMessage").textContent="Modo demostración: perfil seleccionado — "+$("demoRole").value+". No se ha iniciado una sesión autenticada."}
+/* ---------- render ---------- */
+function renderInventory(){
+ const owner=role==="owner";
+ $("invHead").innerHTML=`<tr><th>CÓDIGO</th><th>PRODUCTO</th><th>CATEGORÍA</th><th>UBICACIÓN</th><th>STOCK</th><th>MÍNIMO</th>${owner?"<th>COSTO</th><th>PRECIO VENTA</th>":""}<th>VENCIMIENTO</th><th>ESTADO</th></tr>`;
+ const cats=[...new Set(db.products.map(p=>p.cat))].sort();const cs=$("filterCategory"),cur=cs.value||"all";
+ cs.innerHTML=`<option value="all">Todas las categorías</option>`+cats.map(c=>`<option ${c===cur?"selected":""}>${esc(c)}</option>`).join("");
+ const q=$("searchInventory").value.toLowerCase(),f=$("filterInventory").value,c=cs.value;
+ const rows=db.products.filter(p=>(p.code+" "+p.name+" "+p.cat+" "+(p.loc||"")).toLowerCase().includes(q)).filter(p=>c==="all"||p.cat===c).filter(p=>f==="all"||statuses(p).some(s=>s[1]===f)).sort((a,b)=>urgency(a)-urgency(b)||a.name.localeCompare(b.name));
+ $("inventoryRows").innerHTML=rows.map(p=>`<tr><td>${esc(p.code)}</td><td class="product">${esc(p.name)}</td><td>${esc(p.cat)}</td><td>📍 ${esc(p.loc||"—")}</td><td>${p.stock}</td><td>${p.min}</td>${owner?`<td>${money(p.cost)}</td><td>${money(p.price)}</td>`:""}<td>${expText(p)}</td><td>${tags(p)}</td></tr>`).join("")||`<tr><td colspan="10" class="empty">No se encontraron productos.</td></tr>`;
+ $("inventoryCount").textContent=rows.length+" de "+db.products.length+" productos"}
+function alertItems(){
+ const items=[];db.products.forEach(p=>{const e=expiryStatus(p);if(e&&p.stock>0){const d=daysTo(p.expiry);items.push({u:urg[e[1]],red:e[1]==="expired"||e[1]==="critical",html:`<span class="alert-symbol">${e[1]==="expired"?"⛔":"⏰"}</span><div><b>${esc(p.name)}</b><small>${e[0]} · ${d<0?"venció hace "+(-d)+" día(s): retirar de la venta":d===0?"vence hoy":"vence en "+d+" día(s)"} · ${p.stock} u. · 📍 ${esc(p.loc||"sin ubicación")}${role==="owner"?" · "+money(p.stock*p.cost)+" en riesgo":""}</small></div>`})}
+ if(p.stock<=p.min)items.push({u:2,red:false,html:`<span class="alert-symbol">📦</span><div><b>${esc(p.name)}</b><small>Stock bajo · quedan ${p.stock} u. (mínimo ${p.min}) · 📍 ${esc(p.loc||"sin ubicación")}</small></div>`})});
+ return items.sort((a,b)=>a.u-b.u)}
+function renderAlerts(){
+ const by=k=>db.products.filter(p=>expiryStatus(p)?.[1]===k&&p.stock>0).length;const low=db.products.filter(p=>p.stock<=p.min).length;
+ $("lowMetric").textContent=low;$("lowAlertCount").textContent=low;$("expiredCount").textContent=by("expired");$("criticalCount").textContent=by("critical");$("preventiveCount").textContent=by("preventive");$("upcomingCount").textContent=by("upcoming");
+ $("expMetric").textContent=db.products.filter(atRisk).length;$("expMetricSub").textContent=by("expired")?`${by("expired")} vencido(s) · resto en ≤15 días`:"En los próximos 15 días";
+ const it=alertItems().map(a=>`<div class="alert ${a.red?"red":""}">${a.html}</div>`);
+ $("allAlerts").innerHTML=it.join("")||'<div class="empty">No hay alertas pendientes.</div>';
+ $("dashboardAlerts").innerHTML=it.slice(0,5).join("")||'<div class="alert green"><span class="alert-symbol">✓</span><div><b>Todo en orden</b><small>No hay productos que requieran atención.</small></div></div>'}
+function renderAttention(){const rows=db.products.filter(p=>urgency(p)<9).sort((a,b)=>urgency(a)-urgency(b)).slice(0,6);
+ $("attentionRows").innerHTML=rows.map(p=>`<tr><td class="product">${esc(p.name)}</td><td>${p.stock}</td><td>${p.min}</td><td>📍 ${esc(p.loc||"—")}</td><td>${expText(p)}</td><td>${tags(p)}</td></tr>`).join("")||'<tr><td colspan="6" class="empty">No hay productos que requieran atención.</td></tr>'}
+function renderChart(){const days=[...Array(7)].map((_,i)=>plusDays(i-6));const data=days.map(d=>{const m=db.moves.filter(x=>x.date===d);return {d,inn:m.filter(x=>x.type==="entrada").reduce((a,x)=>a+x.qty,0),out:m.filter(x=>x.type!=="entrada").reduce((a,x)=>a+x.qty,0)}});
+ const max=Math.max(1,...data.map(x=>Math.max(x.inn,x.out)));const wd=["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"];
+ $("barChart").innerHTML=data.map(x=>{const dt=new Date(x.d+"T00:00:00");return `<div class="bar-group" title="${fmtDate(x.d)}: ${x.inn} entradas, ${x.out} salidas"><i class="bar" style="height:${x.inn/max*92}%"></i><i class="bar alt" style="height:${x.out/max*92}%"></i><span class="bar-label">${wd[dt.getDay()]} ${dt.getDate()}</span></div>`}).join("")}
+function renderMoves(){$("movementRows").innerHTML=db.moves.map(m=>{const lab={entrada:["Entrada","ok","+"],venta:["Venta","upcoming","−"],merma:["Merma","low","−"]}[m.type];return `<tr><td>${fmtDate(m.date)}</td><td class="product">${esc(m.name)}</td><td><span class="tag ${lab[1]}">${lab[0]}</span></td><td>${lab[2]}${m.qty}</td><td>${m.after??"—"}</td><td>${esc(m.who)}</td></tr>`}).join("")||'<tr><td colspan="6" class="empty">Sin movimientos.</td></tr>';
+ $("movCount").textContent=db.moves.length+" registros";$("todayMoves").textContent=db.moves.filter(m=>m.date===iso(today())).length}
+function orderList(){return db.products.filter(p=>p.stock<=p.min).map(p=>({p,qty:Math.max(1,2*p.min-p.stock)}))}
+function renderReports(){
+ $("costReport").textContent=money(db.products.reduce((a,p)=>a+p.stock*p.cost,0));$("saleReport").textContent=money(db.products.reduce((a,p)=>a+p.stock*p.price,0));
+ const risk=db.products.filter(atRisk);const rv=risk.reduce((a,p)=>a+p.stock*p.cost,0);$("riskReport").textContent=money(rv);$("riskMetric").textContent=money(rv);
+ const ol=orderList();$("orderRows").innerHTML=ol.map(o=>`<tr><td class="product">${esc(o.p.name)}</td><td>${esc(o.p.cat)}</td><td>${o.p.stock}</td><td>${o.p.min}</td><td><b>${o.qty}</b></td><td>${money(o.qty*o.p.cost)}</td></tr>`).join("")+(ol.length?`<tr><td colspan="5"><b>Total estimado del pedido</b></td><td><b>${money(ol.reduce((a,o)=>a+o.qty*o.p.cost,0))}</b></td></tr>`:'<tr><td colspan="6" class="empty">No hay productos bajo el mínimo.</td></tr>');
+ $("riskRows").innerHTML=risk.sort((a,b)=>daysTo(a.expiry)-daysTo(b.expiry)).map(p=>{const e=expiryStatus(p);const d=daysTo(p.expiry);const act=d<0?"Retirar y registrar merma":d<=3?"Liquidar o promoción inmediata":d<=7?"Promoción / ubicar al frente":"Vigilar rotación";return `<tr><td class="product">${esc(p.name)}</td><td>${p.stock}</td><td>${expText(p)}</td><td><span class="tag ${e[1]}">${e[0]}</span></td><td>${money(p.stock*p.cost)}</td><td>${act}</td></tr>`}).join("")||'<tr><td colspan="6" class="empty">No hay productos en riesgo.</td></tr>'}
+function refresh(){$("totalMetric").textContent=db.products.length;renderInventory();renderAttention();renderAlerts();renderChart();renderMoves();renderReports();backupInfo();save()}
+/* ---------- productos y movimientos ---------- */
+function openModal(){$("pError").textContent="";$("productModal").classList.add("show")}function closeModal(){$("productModal").classList.remove("show")}
+function addProduct(){const v=id=>$(id).value.trim();const name=v("pName"),cat=v("pCategory");
+ if(!name||!cat||v("pStock")===""||v("pMin")===""){$("pError").textContent="Completa nombre, categoría, stock actual y stock mínimo.";return}
+ const stock=Number(v("pStock")),min=Number(v("pMin"));if(stock<0||min<0){$("pError").textContent="Las cantidades no pueden ser negativas.";return}
+ const code=v("pCode")||("PR-"+String(db.products.length+1).padStart(3,"0"));if(db.products.some(p=>p.code.toLowerCase()===code.toLowerCase())){$("pError").textContent="Ese código ya existe. Revisa el código del producto.";return}
+ db.products.push({code,name,cat,stock,min,cost:Number(v("pCost"))||0,price:Number(v("pPrice"))||0,expiry:v("pExpiry"),loc:v("pLoc")});
+ ["pCode","pName","pCategory","pLoc","pStock","pMin","pCost","pPrice","pExpiry"].forEach(id=>$(id).value="");closeModal();refresh();toast("Producto agregado: "+name)}
+function fillMovementProducts(){const q=$("mSearch").value.toLowerCase();const sel=$("mProduct");sel.innerHTML=db.products.map((p,i)=>({p,i})).filter(o=>(o.p.name+" "+o.p.code).toLowerCase().includes(q)).map(o=>`<option value="${o.i}">${esc(o.p.name)} (${o.p.stock} u.)</option>`).join("");movementHint()}
+function movementHint(){const p=db.products[Number($("mProduct").value)];$("mHint").textContent=p?`Stock actual: ${p.stock} · 📍 ${p.loc||"sin ubicación"}`:"Sin coincidencias"}
+function openMovement(){$("mSearch").value="";$("mQty").value=1;$("mError").textContent="";fillMovementProducts();$("movementModal").classList.add("show")}function closeMovement(){$("movementModal").classList.remove("show")}
+function saveMovement(){const i=$("mProduct").value;if(i===""){$("mError").textContent="Selecciona un producto.";return}const p=db.products[Number(i)],type=$("mType").value,qty=Number($("mQty").value);
+ if(!Number.isInteger(qty)||qty<1){$("mError").textContent="Ingresa una cantidad entera mayor que cero.";return}
+ const delta=type==="entrada"?qty:-qty;if(p.stock+delta<0){$("mError").textContent=`No hay stock suficiente: quedan ${p.stock} unidades.`;return}
+ p.stock+=delta;db.moves.unshift({date:iso(today()),code:p.code,name:p.name,type,qty,after:p.stock,who:role==="owner"?"Propietario":"Trabajador"});closeMovement();refresh();
+ toast(`${type==="entrada"?"Entrada":type==="venta"?"Venta":"Merma"} registrada: ${p.name}. Stock actual: ${p.stock}${p.stock<=p.min?" (bajo el mínimo)":""}`)}
+function exportBackup(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({app:"Stock Inteligente",version:2,exportado:new Date().toISOString(),...db},null,1)],{type:"application/json"}));a.download="respaldo_stock_inteligente_"+iso(today())+".json";a.click();db.lastBackup=new Date().toISOString();save();backupInfo();toast("Respaldo descargado")}
+async function importBackup(input){if(!input.files.length)return;try{const d=JSON.parse(await input.files[0].text());if(d.app!=="Stock Inteligente"||!Array.isArray(d.products)||!Array.isArray(d.moves))throw 0;
+ const ok=d.products.every(p=>p&&typeof p.code==="string"&&typeof p.name==="string"&&Number.isFinite(p.stock)&&Number.isFinite(p.min));if(!ok)throw 0;
+ db={products:d.products,moves:d.moves,seededOn:d.seededOn,lastBackup:d.lastBackup};refresh();toast(`Respaldo restaurado: ${d.products.length} productos y ${d.moves.length} movimientos`)}catch(e){toast("El archivo no es un respaldo válido de Stock Inteligente",true)}input.value=""}
+function backupInfo(){const e=$("backupInfo");if(e)e.textContent=db.lastBackup?"Último respaldo: "+new Date(db.lastBackup).toLocaleString("es-CL"):"Aún no se ha descargado un respaldo. Se recomienda hacerlo una vez por semana."}
+function resetData(){db=seed();refresh();toast("Datos de ejemplo restablecidos")}
+/* ---------- CSV / Excel ---------- */
+function download(name,text){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+text],{type:"text/csv;charset=utf-8"}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+const csvCell=v=>/[;"\n]/.test(String(v))?'"'+String(v).replace(/"/g,'""')+'"':String(v);
+function downloadTemplate(){download("plantilla_stock_inteligente.csv",["codigo;producto;categoria;stock;minimo;precio costo;precio venta;vencimiento;ubicacion","AB-020;Azúcar 1 kg;Abarrotes;15;6;900;1290;"+plusDays(200)+";Estante 1","LA-021;Mantequilla 250 g;Lácteos;4;5;1700;2390;"+plusDays(5)+";Refrigerador"].join("\n"))}
+function exportOrder(){const ol=orderList();if(!ol.length){toast("No hay productos para pedir");return}download("pedido_sugerido.csv",["codigo;producto;categoria;stock;minimo;cantidad sugerida;costo estimado",...ol.map(o=>[o.p.code,o.p.name,o.p.cat,o.p.stock,o.p.min,o.qty,o.qty*o.p.cost].map(csvCell).join(";"))].join("\n"))}
+function parseCSV(text){text=text.replace(/^\ufeff/,"");const first=text.split(/\r?\n/)[0]||"";const sep=(first.match(/;/g)||[]).length>=(first.match(/,/g)||[]).length?";":",";
+ const rows=[];let row=[],cell="",q=false;for(let i=0;i<text.length;i++){const c=text[i];if(q){if(c==='"'){if(text[i+1]==='"'){cell+='"';i++}else q=false}else cell+=c}else if(c==='"')q=true;else if(c===sep){row.push(cell);cell=""}else if(c==="\n"||c==="\r"){if(c==="\r"&&text[i+1]==="\n")i++;row.push(cell);rows.push(row);row=[];cell=""}else cell+=c}
+ if(cell!==""||row.length){row.push(cell);rows.push(row)}return rows.filter(r=>r.some(x=>String(x).trim()!==""))}
+const norm=s=>String(s??"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z]/g,"");
+const COLS={code:["codigo","cod","sku","code"],name:["producto","nombre","nombreproducto","descripcion"],cat:["categoria","familia","rubro"],stock:["stock","stockactual","cantidad","existencia","existencias"],min:["minimo","stockminimo","min"],cost:["preciocosto","costo","preciocompra","costounitario"],price:["precioventa","precio","venta"],expiry:["vencimiento","fechavencimiento","fechadevencimiento","vence"],loc:["ubicacion","lugar","estante"]};
+function parseDate(v){if(v===""||v==null)return {ok:true,val:""};if(typeof v==="number"&&v>20000&&v<80000){const d=new Date(Date.UTC(1899,11,30)+v*86400000);return {ok:true,val:d.toISOString().slice(0,10)}}
+ if(v instanceof Date&&!isNaN(v))return {ok:true,val:iso(v)};const s=String(v).trim();let m;
+ if(m=s.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})$/))return chk(m[1],m[2],m[3]);if(m=s.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})$/))return chk(m[3],m[2],m[1]);return {ok:false};
+ function chk(y,mo,d){const dt=new Date(+y,+mo-1,+d);return dt.getMonth()===+mo-1&&dt.getDate()===+d?{ok:true,val:iso(dt)}:{ok:false}}}
+const toNum=v=>{if(typeof v==="number")return v;const s=String(v??"").trim().replace(/\$|\s/g,"").replace(/\.(?=\d{3}(\D|$))/g,"").replace(",",".");return s===""?NaN:Number(s)};
+let pending=[];
+function loadXLSX(){return new Promise((res,rej)=>{if(window.XLSX)return res(window.XLSX);const s=document.createElement("script");s.src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js";s.onload=()=>res(window.XLSX);s.onerror=()=>rej();document.head.appendChild(s)})}
+async function fileSelected(input){if(!input.files.length)return;const f=input.files[0];$("fileMessage").textContent="Leyendo "+f.name+"…";let rows;
+ try{if(/\.csv$/i.test(f.name))rows=parseCSV(await f.text());else{const X=await loadXLSX();const wb=X.read(await f.arrayBuffer(),{cellDates:true});rows=X.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:true,defval:""})}}
+ catch(e){$("fileMessage").textContent="No se pudo leer el archivo. Si es Excel y no hay conexión a internet, guárdalo como CSV e inténtalo de nuevo.";return}
+ $("fileMessage").textContent="Archivo leído: "+f.name;validate(rows)}
+function validate(rows){if(!rows||rows.length<2){showPreview([],"El archivo no tiene filas de datos.");return}
+ const head=rows[0].map(norm);const idx={};for(const k in COLS){idx[k]=head.findIndex(h=>COLS[k].includes(h))}
+ const missing=["code","name","cat","stock","min"].filter(k=>idx[k]<0);if(missing.length){showPreview([],"Faltan columnas obligatorias: "+missing.map(k=>({code:"código",name:"producto",cat:"categoría",stock:"stock",min:"mínimo"})[k]).join(", ")+".");return}
+ const seen={};pending=rows.slice(1).map((r,i)=>{const g=k=>idx[k]<0?"":r[idx[k]];const p={code:String(g("code")).trim(),name:String(g("name")).trim(),cat:String(g("cat")).trim(),stock:toNum(g("stock")),min:toNum(g("min")),cost:toNum(g("cost")),price:toNum(g("price")),loc:String(g("loc")).trim()};
+  const errs=[];if(!p.code)errs.push("sin código");if(!p.name)errs.push("sin nombre");if(!p.cat)errs.push("sin categoría");if(!Number.isFinite(p.stock)||p.stock<0)errs.push("stock inválido");if(!Number.isFinite(p.min)||p.min<0)errs.push("mínimo inválido");
+  const d=parseDate(g("expiry"));if(!d.ok)errs.push("fecha inválida");p.expiry=d.val||"";if(!Number.isFinite(p.cost))p.cost=0;if(!Number.isFinite(p.price))p.price=0;
+  const k=p.code.toLowerCase();if(p.code&&seen[k])errs.push("código repetido en el archivo (fila "+seen[k]+")");else if(p.code)seen[k]=i+2;
+  const exists=db.products.some(x=>x.code.toLowerCase()===k);return {row:i+2,p,errs,result:errs.length?"error":exists?"update":"new"}});
+ showPreview(pending)}
+function showPreview(list,msg){$("importPreview").style.display="block";const n=t=>list.filter(x=>x.result===t).length;
+ $("importSummary").textContent=msg||`${n("new")} nuevos · ${n("update")} actualizan existentes · ${n("error")} con errores`;
+ $("previewRows").innerHTML=list.map(x=>`<tr><td>${x.row}</td><td>${esc(x.p.code)}</td><td>${esc(x.p.name)}</td><td>${esc(x.p.cat)}</td><td>${Number.isFinite(x.p.stock)?x.p.stock:"—"}</td><td>${Number.isFinite(x.p.min)?x.p.min:"—"}</td><td>${fmtDate(x.p.expiry)}</td><td>${esc(x.p.loc||"—")}</td><td>${x.result==="error"?`<span class="err-cell">✗ ${esc(x.errs.join(", "))}</span>`:x.result==="update"?'<span class="tag upcoming">Actualiza</span>':'<span class="tag ok">Nuevo</span>'}</td></tr>`).join("")||`<tr><td colspan="9" class="empty">${esc(msg||"Sin filas")}</td></tr>`;
+ $("confirmBtn").disabled=!list.some(x=>x.result!=="error");if(msg)pending=[]}
+function resetImport(){$("excelFile").value="";$("fileMessage").textContent="";$("importPreview").style.display="none";pending=[]}
+function confirmImport(){const ok=pending.filter(x=>x.result!=="error");let nw=0,up=0;ok.forEach(x=>{const e=db.products.find(p=>p.code.toLowerCase()===x.p.code.toLowerCase());if(e){Object.assign(e,x.p);up++}else{db.products.push({...x.p});nw++}});
+ refresh();resetImport();toast(`Importación lista: ${nw} productos nuevos y ${up} actualizados`)}
 refresh();
 </script>
 </body>
